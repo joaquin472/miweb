@@ -40,6 +40,147 @@
         @font-face { font-family: 'Cormorant Garamond'; src: url('/fonts/CormorantGaramond.woff2') format('woff2'); font-weight: 300 700; font-style: normal; font-display: swap; }
         @font-face { font-family: 'Cormorant Garamond'; src: url('/fonts/CormorantGaramond-Italic.woff2') format('woff2'); font-weight: 300 700; font-style: italic; font-display: swap; }
         @font-face { font-family: 'Inter'; src: url('/fonts/Inter.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+        /* ── Proyectos en vídeo ─────────────────────────── */
+        .videos .section-header { margin-bottom: 3rem; }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 2rem;
+        }
+        .video-card {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            padding: 0;
+            background: none;
+            border: 0;
+            color: inherit;
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+        .video-thumb {
+            position: relative;
+            display: block;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background: var(--color-bg-light);
+            border: 1px solid var(--color-border);
+        }
+        .video-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: brightness(.78);
+            transition: var(--transition);
+        }
+        .video-card:hover .video-thumb img,
+        .video-card:focus-visible .video-thumb img { filter: brightness(.95); transform: scale(1.02); }
+        .video-card:focus-visible { outline: none; }
+        .video-card:focus-visible .video-thumb { border-color: var(--color-accent); }
+        .video-play {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 68px;
+            height: 68px;
+            margin: -34px 0 0 -34px;
+            border: 1px solid rgba(201, 169, 98, .85);
+            border-radius: 50%;
+            background: rgba(10, 10, 10, .55);
+            backdrop-filter: blur(4px);
+            transition: var(--transition);
+        }
+        .video-play::after {
+            content: '';
+            position: absolute;
+            left: 27px;
+            top: 22px;
+            border-style: solid;
+            border-width: 12px 0 12px 19px;
+            border-color: transparent transparent transparent var(--color-accent);
+        }
+        .video-card:hover .video-play,
+        .video-card:focus-visible .video-play { background: var(--color-accent); }
+        .video-card:hover .video-play::after,
+        .video-card:focus-visible .video-play::after { border-left-color: var(--color-bg); }
+        .video-dur {
+            position: absolute;
+            right: .75rem;
+            bottom: .75rem;
+            padding: .2rem .55rem;
+            font-size: .72rem;
+            letter-spacing: .08em;
+            color: var(--color-text);
+            background: rgba(10, 10, 10, .7);
+        }
+        .video-meta { display: flex; flex-direction: column; gap: .4rem; }
+        .video-tag {
+            font-size: .72rem;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+        }
+        .video-title {
+            font-family: var(--font-serif);
+            font-size: 1.55rem;
+            line-height: 1.25;
+            color: var(--color-text);
+        }
+        .video-note {
+            margin-top: 3rem;
+            font-size: .85rem;
+            color: var(--color-text-muted);
+        }
+        .video-modal {
+            width: min(1200px, 92vw);
+            max-width: none;
+            max-height: none;
+            margin: auto;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: var(--color-text);
+            overflow: visible;
+        }
+        .video-modal::backdrop { background: rgba(5, 5, 5, .92); }
+        .video-modal video {
+            display: block;
+            width: 100%;
+            max-height: 84vh;
+            background: #000;
+        }
+        .video-modal-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: .9rem;
+        }
+        .video-modal-title { font-family: var(--font-serif); font-size: 1.35rem; }
+        .video-modal-close {
+            flex: none;
+            padding: .55rem 1.1rem;
+            background: none;
+            border: 1px solid var(--color-border);
+            color: var(--color-text-muted);
+            font: inherit;
+            font-size: .75rem;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+        .video-modal-close:hover,
+        .video-modal-close:focus-visible { border-color: var(--color-accent); color: var(--color-accent); outline: none; }
+        .video-modal.vertical { width: min(520px, 92vw); }
+        @media (max-width: 768px) {
+            .video-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+            .video-title { font-size: 1.35rem; }
+            .video-modal, .video-modal.vertical { width: 100vw; }
+            .video-modal-bar { padding: 0 1rem; }
+        }
     </style>
     
     <style>
@@ -1619,6 +1760,7 @@
                 <li><a href="#equipo">Equipo</a></li>
                 <li><a href="#tesis">Tesis</a></li>
                 <li><a href="#ejecucion">Ejecución</a></li>
+                <li><a href="#videos">Vídeos</a></li>
                 <li><a href="#activos">Activos</a></li>
                 <li><a href="/blog/">Blog</a></li>
                 <li><a href="#contacto">Contacto</a></li>
@@ -2026,6 +2168,70 @@
         </div>
     </section>
 
+
+    <!-- Vídeos Section -->
+    <section id="videos" class="videos">
+        <div class="section-header">
+            <span class="section-label">Proyectos en vídeo</span>
+            <h2>Así trabajamos un activo</h2>
+            <p class="section-subtitle">Del edificio existente a la propuesta final, con PR y 2RDIP Arquitectos</p>
+        </div>
+        <div class="video-grid">
+            <button class="video-card" type="button" data-src="/video/paquete-sevilla.mp4" data-poster="/video/paquete-sevilla.jpg" data-ratio="16:9" data-title="Tres edificios, una sola operación" aria-label="Reproducir vídeo: Tres edificios, una sola operación">
+                <span class="video-thumb">
+                    <img src="/video/paquete-sevilla.jpg" alt="" width="1280" height="720" loading="lazy">
+                    <span class="video-play" aria-hidden="true"></span>
+                    <span class="video-dur">0:38</span>
+                </span>
+                <span class="video-meta">
+                    <span class="video-tag">Sevilla · Centro histórico</span>
+                    <span class="video-title">Tres edificios, una sola operación</span>
+                </span>
+            </button>
+            <button class="video-card" type="button" data-src="/video/centro-historico-14at.mp4" data-poster="/video/centro-historico-14at.jpg" data-ratio="16:9" data-title="Edificio completo con 14 apartamentos turísticos" aria-label="Reproducir vídeo: Edificio completo con 14 apartamentos turísticos">
+                <span class="video-thumb">
+                    <img src="/video/centro-historico-14at.jpg" alt="" width="1280" height="720" loading="lazy">
+                    <span class="video-play" aria-hidden="true"></span>
+                    <span class="video-dur">0:42</span>
+                </span>
+                <span class="video-meta">
+                    <span class="video-tag">Sevilla · Conjunto histórico</span>
+                    <span class="video-title">Edificio completo con 14 apartamentos turísticos</span>
+                </span>
+            </button>
+            <button class="video-card" type="button" data-src="/video/obra-nueva-10at.mp4" data-poster="/video/obra-nueva-10at.jpg" data-ratio="16:9" data-title="Obra nueva con piscina en cubierta" aria-label="Reproducir vídeo: Obra nueva con piscina en cubierta">
+                <span class="video-thumb">
+                    <img src="/video/obra-nueva-10at.jpg" alt="" width="1280" height="720" loading="lazy">
+                    <span class="video-play" aria-hidden="true"></span>
+                    <span class="video-dur">0:54</span>
+                </span>
+                <span class="video-meta">
+                    <span class="video-tag">Sevilla · Centro histórico</span>
+                    <span class="video-title">Obra nueva con piscina en cubierta</span>
+                </span>
+            </button>
+            <button class="video-card" type="button" data-src="/video/dos-caminos.mp4" data-poster="/video/dos-caminos.jpg" data-ratio="4:5" data-title="Un edificio, dos caminos: residencial u hotel" aria-label="Reproducir vídeo: Un edificio, dos caminos: residencial u hotel">
+                <span class="video-thumb">
+                    <img src="/video/dos-caminos.jpg" alt="" width="1280" height="720" loading="lazy">
+                    <span class="video-play" aria-hidden="true"></span>
+                    <span class="video-dur">0:30</span>
+                </span>
+                <span class="video-meta">
+                    <span class="video-tag">Estudio de alternativas</span>
+                    <span class="video-title">Un edificio, dos caminos: residencial u hotel</span>
+                </span>
+            </button>
+        </div>
+        <p class="video-note">Imágenes de recreación virtual. La información completa de cada operación se comparte previa firma de NDA.</p>
+    </section>
+
+    <dialog class="video-modal" id="videoModal" aria-label="Proyectos en vídeo">
+        <div class="video-modal-bar">
+            <span class="video-modal-title"></span>
+            <button class="video-modal-close" type="button">Cerrar</button>
+        </div>
+        <video controls playsinline preload="none"></video>
+    </dialog>
 
     <!-- ══ ACTIVOS SECTION ══════════════════════════════════════════════ -->
     <section class="activos" id="activos">
@@ -2552,6 +2758,36 @@
                 if (nombre) nombre.focus({ preventScroll: true });
             }, 700);
         }
+    
+        // ── Proyectos en vídeo: reproductor ────────────────────
+        (function () {
+            var modal = document.getElementById('videoModal');
+            if (!modal || typeof modal.showModal !== 'function') return;
+            var player = modal.querySelector('video');
+            var title = modal.querySelector('.video-modal-title');
+            var opener = null;
+            document.querySelectorAll('.video-card').forEach(function (card) {
+                card.addEventListener('click', function () {
+                    opener = card;
+                    title.textContent = card.getAttribute('data-title');
+                    modal.classList.toggle('vertical', card.getAttribute('data-ratio') !== '16:9');
+                    player.poster = card.getAttribute('data-poster');
+                    player.src = card.getAttribute('data-src');
+                    modal.showModal();
+                    var p = player.play();
+                    if (p && p.catch) p.catch(function () {});
+                });
+            });
+            function cerrar() { if (modal.open) modal.close(); }
+            modal.querySelector('.video-modal-close').addEventListener('click', cerrar);
+            modal.addEventListener('click', function (e) { if (e.target === modal) cerrar(); });
+            modal.addEventListener('close', function () {
+                player.pause();
+                player.removeAttribute('src');
+                player.load();
+                if (opener) opener.focus();
+            });
+        })();
     </script>
 
 </body>
